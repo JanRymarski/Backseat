@@ -1,10 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+const subs = [
+  ['Capture', 'Which painting signals can I measure reliably from a video of the session, a photo of the palette and a photo of the finished painting?'],
+  ['Match', 'Which music features (tempo, energy, key, lyrics) line up with what I do, and with what delay?'],
+  ['Show', 'How do I reveal the link so people feel it, not just read a chart?'],
+];
 const deliverables = [
-  'A playable VR build',
-  'Music and lyric mood analysis pipeline',
-  'Mood-to-atmosphere system',
-  'At least 3 blended moods',
+  'Capture setup and session protocol',
+  'Painting analysis pipeline (Python, OpenCV)',
+  'Music analysis pipeline (librosa, lyrics)',
+  'Dataset of all sessions, synced to the music',
+  'TouchDesigner visual instrument',
+  'The physical paintings',
   'This development blog',
   'Public GitHub repository',
   'Showcase video',
@@ -12,19 +19,36 @@ const deliverables = [
 ];
 const n = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<Base title="Research question" description="Research question, customer and deliverables for Backseat." bg="tower" section="Ø2 — Research question">
-  <p class="question">How can a song’s audio features and lyrical mood be translated into an abstract, atmospheric VR environment that feels true to the song?</p>
+<Base title="Research question" description="Research question, customer and deliverables for Backseat.">
+  <p class="question">Which unconscious choices do I make when I paint to different music, and can tracking my process make that link visible?</p>
 
   <div class="grid2">
     <div>
-      <span class="dim">Customer</span>
-      <p>Myself, and music lovers who want to experience a song instead of only hearing it. Later, artists or labels could use Backseat as a VR music video.</p>
+      <span class="dim">Hook</span>
+      <p>“Music is painting through me. I just can’t see how.”</p>
     </div>
     <div>
-      <span class="dim">Core project statement</span>
-      <p>Backseat is a VR experience where you ride in the back of a taxi through a minimalist world built from basic shapes, which transforms with the music you choose. Audio analysis (tempo, energy, key) and lyric sentiment set the mood, and the world responds in real time through ambient colour, lighting, fog, weather, time of day and the shape and movement of the landscape.</p>
+      <span class="dim">Customer</span>
+      <p>Myself, as painter and listener. This is personal experimentation, as the brief allows. It is also for creatives who work with music on, and for music lovers.</p>
     </div>
   </div>
+
+  <div class="grid2">
+    <div>
+      <span class="dim">Core project statement</span>
+    </div>
+    <div>
+      <p>I paint in oil with a full album playing. I believe the music changes how I paint, but I can’t say how: the choices happen unconsciously. Backseat makes them visible. The music was always driving; I was in the backseat.</p>
+      <p>I paint the same subject to different albums: Kendrick Lamar’s DAMN., the 90s to 2010s Polish music my parents played in the car, and old school hip-hop, plus one session in silence. For every session I record a video and photograph my palette and the finished painting. With computer vision I measure what I do (colours, mixes, activity, pauses, where paint lands) and with audio analysis what I hear (tempo, energy, key, lyrics), synced on one timeline. What I find drives a TouchDesigner visual instrument that paints any song the way the music paints through me.</p>
+    </div>
+  </div>
+
+  <section class="section rule">
+    <span class="dim">Sub-questions</span>
+    <ol class="deliv">
+      {subs.map(([t, d], i) => <li><span class="dim">{n(i)}</span><span>{t}</span><span style="font-size:.9rem">{d}</span></li>)}
+    </ol>
+  </section>
 
   <section class="section rule">
     <span class="dim">Deliverables</span>

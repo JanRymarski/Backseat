@@ -6,7 +6,7 @@ export async function GET(context) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return rss({
     title: 'Backseat devlog',
-    description: 'Development diary for Backseat, a music-driven VR taxi ride.',
+    description: 'Development diary for Backseat: what music does to my hand when I paint.',
     site: context.site,
     items: posts.map((p) => ({ title: p.data.title, pubDate: p.data.date, description: p.data.summary, link: `${base}/posts/${p.id}/` })),
   });
