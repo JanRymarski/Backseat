@@ -1,36 +1,53 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { num, fmtDate } from '../lib';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const posts = (await getCollection('posts')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-const numbered = posts.map((p, i) => ({ p, n: i + 1 })).reverse();
+const numbered = posts.map((p, i) => ({ p, n: String(i + 1).padStart(2, '0') })).reverse();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', day: 'numeric', timeZone: 'UTC' });
+const parts = [
+  ['A', 'Capture', 'A video of every painting session, a photo of the palette and a photo of the finished canvas.'],
+  ['B', 'Analyse', 'Computer vision on how I paint, audio analysis on what I hear, synced on one timeline.'],
+  ['C', 'Play', 'A TouchDesigner instrument that paints any song the way the music paints through me.'],
+];
+const rules = [
+  'Music is painting through me. I just can’t see how.',
+  'The music was always driving. I was in the backseat.',
+  'Same subject, different album. Change only the music.',
+  'One session in silence, so I know what “no music” looks like.',
+  'Blind sessions: someone else picks the album, so I can’t steer it.',
+  'Findings are about me, not everyone. That is the point.',
+];
 ---
-<Base bg="ring">
-  <section class="hero">
-    <h1 class="wordmark">BACK<span class="sans">SEAT</span></h1>
-    <div></div>
-    <div class="foot">
-      <div class="year serif">2Ø26</div>
-      <div class="tagline cap">
-        <span>A</span><span>relaxing</span>
-        <span>VR</span><span>game</span>
-        <span>passion</span><span>project</span>
-      </div>
-    </div>
+<Base>
+  <section class="intro">
+    <p>I paint in oil with a full album playing, and I think the music changes how I paint. Backseat is my passion project to find out how, by tracking every session and turning what I find into a visual instrument.</p>
   </section>
 
-  <section id="diary" class="section measure" style="max-width:62rem">
-    <span class="cap">Ø1 — Development diary</span>
-    <h2 class="serif" style="font-size:clamp(2rem,4vw,3.2rem)">Notes from the back seat.</h2>
-    <p style="max-width:38rem;color:var(--cream-dim)">A daily log of building Backseat: a VR ride in the back of a taxi through a minimalist world that changes with the mood, tempo and lyrics of the music you choose.</p>
+  <section class="cols rule">
+    {parts.map(([l, t, d]) => (
+      <div class="card">
+        <div class="tile"><span>{t}</span></div>
+        <div class="caption"><span class="dim">{l}</span><span>{d}</span></div>
+      </div>
+    ))}
+  </section>
+
+  <section class="numbered rule">
+    {rules.map((r, i) => (
+      <div><span class="dim">{String(i + 1).padStart(2, '0')}</span><p>{r}</p></div>
+    ))}
+  </section>
+
+  <section class="diary rule" id="diary">
+    <p class="dim lead">Development diary. Notes on what I tried, read, got stuck on and changed, day by day.</p>
     <ol class="posts">
       {numbered.map(({ p, n }) => (
         <li>
           <a href={`${base}/posts/${p.id}/`}>
-            <span class="cap">{num(n)}</span>
-            <span><span class="t">{p.data.title}</span>{p.data.summary && <span class="s">{p.data.summary}</span>}</span>
-            <time class="cap d" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+            <div class="square"><span>{n}</span></div>
+            <span class="t">{p.data.title}</span>
+            <time class="dim" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
           </a>
         </li>
       ))}

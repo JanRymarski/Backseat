@@ -17,8 +17,6 @@ bg: ring
 - Chose **TouchDesigner** as the output: a *visual instrument* made from my painting. The finished painting gives the look, the palette gives the colours, and TouchDesigner's audio analysis makes it move to any song you plug in.
 - Made three quick mock-ups of how it could look (made in code with a stand-in painting, not real TouchDesigner renders):
 
-![Three mock-ups of the visual instrument, quiet and on the beat](/Backseat/img/mockups-overview.jpg)
-
   - **Pixel cloud:** every pixel of the painting becomes a point. Bass pushes bright paint forward, highs make it shimmer.
   - **Palette as brushes:** each paint mix becomes a brush that flows across the screen. Louder music makes longer, faster strokes.
   - **Feedback smear:** the painting smears and tears into slices on every kick.
